@@ -1,0 +1,267 @@
+export const MOCK_ITEMS = [
+  {
+    id: "item-101",
+    type: "lost",
+    title: "Apple AirPods Pro (2nd Gen) in Navy Case",
+    category: "Electronics",
+    description:
+      "Lost my AirPods Pro inside a matte navy silicone case with a small silver carabiner attached. Last seen near the quiet reading desks.",
+    location: "Central Library - 2nd Floor",
+    coordinates: { lat: 28.6139, lng: 77.209 },
+    date: "2026-12-08",
+    status: "matched",
+    imageUrl:
+      "https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=800&q=80",
+    identifyingDetails: "Initials 'A.S.' engraved faintly inside the lid.",
+    contactPreference: "In-app messaging & College Email",
+    reportedBy: { id: "user-1", name: "Aarav Sharma", role: "student" },
+    createdAt: "2026-12-08T10:30:00Z",
+  },
+  {
+    id: "item-102",
+    type: "found",
+    title: "Wireless Earbuds in Dark Blue Silicone Case",
+    category: "Electronics",
+    description:
+      "Found white wireless earbuds inside a dark blue protective sleeve on table #14 in the library reading zone. Handed over safely.",
+    location: "Central Library - 2nd Floor",
+    coordinates: { lat: 28.614, lng: 77.2092 },
+    date: "2026-12-08",
+    status: "open",
+    imageUrl:
+      "https://images.unsplash.com/photo-1588423771073-b8903fbb85b5?auto=format&fit=crop&w=800&q=80",
+    identifyingDetails: "Owner must confirm engraving or serial suffix.",
+    contactPreference: "Campus Security Desk / In-app",
+    reportedBy: { id: "user-2", name: "Priya Nair", role: "staff" },
+    createdAt: "2026-12-08T13:15:00Z",
+  },
+  {
+    id: "item-103",
+    type: "lost",
+    title: "Blue Leather Student Wallet & Metro Card",
+    category: "Wallets & Bags",
+    description:
+      "Slim navy blue leather bifold wallet containing college library card and transit pass. Dropped between lunch tables and exit.",
+    location: "Main Cafeteria & Food Court",
+    coordinates: { lat: 28.6131, lng: 77.2082 },
+    date: "2026-12-07",
+    status: "open",
+    imageUrl:
+      "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+    identifyingDetails: "Contains a sticker of a mountain inside the coin pocket.",
+    contactPreference: "College Email",
+    reportedBy: { id: "user-3", name: "Rohan Verma", role: "student" },
+    createdAt: "2026-12-07T15:20:00Z",
+  },
+  {
+    id: "item-104",
+    type: "found",
+    title: "Silver Keychain with 3 Keys & Bike Tag",
+    category: "Keys & Access Cards",
+    description:
+      "Found a set of three metallic keys on a silver ring with a blue plastic hostel room tag near the bicycle rack.",
+    location: "Engineering Block B - Lab 204",
+    coordinates: { lat: 28.6145, lng: 77.2102 },
+    date: "2026-12-09",
+    status: "open",
+    imageUrl:
+      "https://images.unsplash.com/photo-1582139329536-e7284fece509?auto=format&fit=crop&w=800&q=80",
+    identifyingDetails: "Tag has a room number written on the back.",
+    contactPreference: "In-app Claim Verification",
+    reportedBy: { id: "user-4", name: "Dr. Meera Iyer", role: "teacher" },
+    createdAt: "2026-12-09T09:05:00Z",
+  },
+  {
+    id: "item-105",
+    type: "lost",
+    title: "Texas Instruments TI-84 Scientific Calculator",
+    category: "Books & Stationery",
+    description:
+      "Black graphing calculator left on the front bench right after the morning Calculus II lecture.",
+    location: "Auditorium & Seminar Hall",
+    coordinates: { lat: 28.6126, lng: 77.2111 },
+    date: "2026-12-06",
+    status: "claimed",
+    imageUrl:
+      "https://images.unsplash.com/photo-1574607383476-f517f260d30b?auto=format&fit=crop&w=800&q=80",
+    identifyingDetails: "Small scratch on top-right corner of protective slide cover.",
+    contactPreference: "In-app messaging",
+    reportedBy: { id: "user-1", name: "Aarav Sharma", role: "student" },
+    createdAt: "2026-12-06T11:45:00Z",
+  },
+  {
+    id: "item-106",
+    type: "found",
+    title: "Matte Black Insulated Hydro Bottle (750ml)",
+    category: "Water Bottles & Gear",
+    description:
+      "Left near the basketball court bleachers after evening practice. Has a couple of coding club stickers.",
+    location: "Sports Complex & Gym",
+    coordinates: { lat: 28.6152, lng: 77.2074 },
+    date: "2026-12-09",
+    status: "open",
+    imageUrl:
+      "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=800&q=80",
+    identifyingDetails: "Owner should name the two stickers on the bottle.",
+    contactPreference: "Sports Office Pickup",
+    reportedBy: { id: "user-2", name: "Priya Nair", role: "staff" },
+    createdAt: "2026-12-09T14:00:00Z",
+  },
+];
+
+export const MOCK_MATCHES = [
+  {
+    id: "match-1",
+    lostItem: MOCK_ITEMS[0],
+    foundItem: MOCK_ITEMS[1],
+    score: 94,
+    reasons: [
+      { label: "Category Match", points: "100%" },
+      { label: "Location Proximity", points: "Same Floor (12m)" },
+      { label: "Date Alignment", points: "Same Day" },
+      { label: "Description Similarity", points: "91%" },
+    ],
+  },
+  {
+    id: "match-2",
+    lostItem: MOCK_ITEMS[2],
+    foundItem: {
+      id: "item-107",
+      type: "found",
+      title: "Dark Blue Cardholder Found Near Canteen Gate",
+      category: "Wallets & Bags",
+      description: "Found a blue cardholder with a metro smart card near the north exit.",
+      location: "Main Cafeteria & Food Court",
+      coordinates: { lat: 28.6132, lng: 77.2084 },
+      date: "2026-12-07",
+      status: "open",
+      imageUrl:
+        "https://images.unsplash.com/photo-1627123424574-724758594e93?auto=format&fit=crop&w=800&q=80",
+      reportedBy: { id: "user-4", name: "Dr. Meera Iyer", role: "teacher" },
+      createdAt: "2026-12-07T17:10:00Z",
+    },
+    score: 86,
+    reasons: [
+      { label: "Category Match", points: "100%" },
+      { label: "Location Proximity", points: "Same Building" },
+      { label: "Date Alignment", points: "Same Day" },
+      { label: "Name & Keywords", points: "82%" },
+    ],
+  },
+];
+
+export const MOCK_CLAIMS = [
+  {
+    id: "claim-201",
+    itemId: "item-102",
+    itemTitle: "Wireless Earbuds in Dark Blue Silicone Case",
+    itemType: "found",
+    claimantName: "Aarav Sharma",
+    claimantEmail: "aarav.sharma@college.edu",
+    status: "pending",
+    submittedAt: "2026-12-08T16:10:00Z",
+    proofSummary: "Private proof submitted (hidden from public view)",
+    privateProof:
+      "Inside the charging lid there are faint engraved initials 'A.S.', and the paired Bluetooth device name is 'Aarav AirPods'.",
+    reviewerNote: "",
+  },
+  {
+    id: "claim-202",
+    itemId: "item-105",
+    itemTitle: "Texas Instruments TI-84 Scientific Calculator",
+    itemType: "lost",
+    claimantName: "Dr. Meera Iyer",
+    claimantEmail: "meera.iyer@college.edu",
+    status: "approved",
+    submittedAt: "2026-12-06T14:25:00Z",
+    proofSummary: "Verified via serial number & corner scratch",
+    privateProof: "Found on front row podium after Math 201; serial ends in 8841.",
+    reviewerNote: "Confirmed match. Ready for pickup at Department Office.",
+  },
+];
+
+export const MOCK_NOTIFICATIONS = [
+  {
+    id: "notif-1",
+    type: "match",
+    title: "94% Smart Match Found!",
+    message:
+      "A found item 'Wireless Earbuds in Dark Blue Silicone Case' matches your lost AirPods Pro.",
+    read: false,
+    link: "/matches",
+    createdAt: "2026-12-09T16:30:00Z",
+  },
+  {
+    id: "notif-2",
+    type: "claim",
+    title: "Claim Request Submitted",
+    message:
+      "Your ownership claim for 'Wireless Earbuds in Dark Blue Silicone Case' is under review.",
+    read: false,
+    link: "/my-claims",
+    createdAt: "2026-12-08T16:15:00Z",
+  },
+  {
+    id: "notif-3",
+    type: "approved",
+    title: "Claim Approved",
+    message:
+      "Your TI-84 Scientific Calculator verification was approved. Check pickup details in My Claims.",
+    read: true,
+    link: "/my-claims",
+    createdAt: "2026-12-07T09:10:00Z",
+  },
+];
+
+export const MOCK_USERS = [
+  {
+    id: "user-1",
+    name: "Aarav Sharma",
+    email: "aarav.sharma@college.edu",
+    role: "student",
+    department: "Computer Science",
+    verified: true,
+    blocked: false,
+    joinedAt: "2026-08-15",
+  },
+  {
+    id: "user-2",
+    name: "Priya Nair",
+    email: "priya.nair@college.edu",
+    role: "staff",
+    department: "Campus Security & Helpdesk",
+    verified: true,
+    blocked: false,
+    joinedAt: "2026-06-01",
+  },
+  {
+    id: "user-3",
+    name: "Rohan Verma",
+    email: "rohan.verma@college.edu",
+    role: "student",
+    department: "Mechanical Engineering",
+    verified: true,
+    blocked: false,
+    joinedAt: "2026-09-02",
+  },
+  {
+    id: "user-4",
+    name: "Dr. Meera Iyer",
+    email: "meera.iyer@college.edu",
+    role: "teacher",
+    department: "Mathematics",
+    verified: true,
+    blocked: false,
+    joinedAt: "2026-05-12",
+  },
+  {
+    id: "user-admin",
+    name: "Campus Admin",
+    email: "admin@findora.edu",
+    role: "admin",
+    department: "Administration",
+    verified: true,
+    blocked: false,
+    joinedAt: "2026-01-10",
+  },
+];
